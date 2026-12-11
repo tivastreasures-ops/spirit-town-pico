@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Town - Board Lab (direct Balance Board test)</title>
+  <style>
+    body { margin:0; padding:16px; background:#0b0f22; color:#f3ecff; font-family:"Segoe UI", system-ui, sans-serif; }
+    h1 { color:#ffd879; margin:0 0 4px; font-size:1.6rem; }
+    .help { max-width:900px; opacity:.88; line-height:1.5; }
+    .help ol { margin:6px 0 10px 20px; padding:0; }
+    .row { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; margin-top:12px; }
+    .card { background:#141a33; border:1px solid #6f78c9; border-radius:12px; padding:12px 14px; }
+    .corners { display:grid; grid-template-columns:repeat(2, 170px); gap:10px; }
+    .corner { font:13px Consolas, monospace; }
+    .corner b { display:block; font-size:1.3rem; color:#ffd879; }
+    #pad { width:240px; height:160px; position:relative; background:#1b2150; border-radius:16px; border:2px solid #6f78c9; }
+    #pad::before, #pad::after { content:""; position:absolute; background:#44509a; }
+    #pad::before { left:50%; top:0; bottom:0; width:1px; } #pad::after { top:50%; left:0; right:0; height:1px; }
+    #dot { position:absolute; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:#7ee6a8; left:50%; top:50%; box-shadow:0 0 12px #7ee6a8; }
+    .big { font-size:1.4rem; color:#ffd879; }
+    button { font:inherit; color:#f3ecff; background:#2a3270; border:2px solid #6f78c9; border-radius:10px; padding:.5em 1em; cursor:pointer; margin-right:8px; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    #log { font:12px/1.5 Consolas, monospace; white-space:pre-wrap; max-width:900px; max-height:220px; overflow:auto; background:#0f1430; border-radius:8px; padding:8px; }
+    .status { margin:8px 0; min-height:1.3em; font-weight:600; }
+    a { color:#b9a8ff; }
+    .meter-card { margin-top:14px; max-width:900px; }
+    .meter-card h3 { margin:0 0 6px; color:#ffd879; }
+    .meters { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:10px; }
+    .meter { text-align:center; font-size:.85rem; }
+    .meter i { position:relative; display:block; height:140px; margin:6px auto; width:46px; background:#1b2150; border-radius:8px; overflow:hidden; border:2px solid #44509a; }
+    .meter b { position:absolute; left:0; right:0; bottom:0; height:0; background:#7ee6a8; }
+    .meter em { position:absolute; left:0; right:0; height:2px; background:#ffd879; } /* the press line */
+    .meter.on i { border-color:#ffd879; box-shadow:0 0 14px #ffd879; }
+    .meter.on b { background:#ffd879; }
+    .note { opacity:.8; }
+  </style>
+</head>
+<body>
+  <h1>Board Lab: direct Balance Board test</h1>
+  <div class="help">
+    This page talks to the Wii Balance Board directly, without the transmitter. It installs nothing and changes no settings.
+    It works in <b>Chrome or Edge</b> only.
+    <ol>
+      <li><b>Close the jfedor2 transmitter</b>, so it isn't holding on to the board.</li>
+      <li>Make sure the board is on and connected in Windows (press its red sync button if its blue light is off).</li>
+      <li>Press <b>Connect board</b> and choose the Nintendo device in the list that pops up.</li>
+      <li>Sit with your feet on the board. The four corner numbers and the green dot should move as you lean.</li>
+      <li>Press <b>Record a 15-second test</b> and follow the prompts. A file downloads; send it to Kiro.</li>
+    </ol>
+    <a href="index.html">&#9664; Back to the game</a> &middot; <a href="input-lab.html">Input Lab (gamepad test)</a>
+  </div>
+  <p class="status" id="status"></p>
+  <button id="connect" type="button">Connect board</button>
+  <button id="record" type="button" disabled>Record a 15-second test</button>
+  <div class="row">
+    <div class="card">
+      <div class="corners">
+        <div class="corner">top left<b id="kg2">-</b><span id="raw2"></span></div>
+        <div class="corner">top right<b id="kg0">-</b><span id="raw0"></span></div>
+        <div class="corner">bottom left<b id="kg3">-</b><span id="raw3"></span></div>
+        <div class="corner">bottom right<b id="kg1">-</b><span id="raw1"></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div id="pad"><div id="dot"></div></div>
+      <p>Total <span class="big" id="total">-</span> kg &middot; <span id="rate">0</span> readings/s</p>
+      <p id="xy">x 0.00 &middot; y 0.00</p>
+      <p id="extra"></p>
+    </div>
+  </div>
+  <!-- Dec 4: live Rhythm Ride corner meter. Uses the game's own centring and corner-press rules. -->
+  <div class="card meter-card">
+    <h3>Rhythm Ride corner meter</h3>
+    <p class="note" id="meter-note">Connect, then sit back with your feet resting on the board for 3 seconds.</p>
+    <button id="recentre" type="button" disabled>Re-centre (3 s)</button>
+    <div class="meters" id="meters">
+      <div class="meter" data-g="2"><span>left toes</span><i><b></b><em></em></i><small>-</small></div>
+      <div class="meter" data-g="3"><span>left heel</span><i><b></b><em></em></i><small>-</small></div>
+      <div class="meter" data-g="1"><span>right heel</span><i><b></b><em></em></i><small>-</small></div>
+      <div class="meter" data-g="0"><span>right toes</span><i><b></b><em></em></i><small>-</small></div>
+    </div>
+    <p id="presses">Presses: -</p>
+  </div>
+  <h3>What happened (send this to Kiro if it fails)</h3>
+  <div id="log"></div>
+  <script src="src/input/wii-board.js"></script>
+  <script src="src/game/config.js"></script>
+  <script src="src/input/board.js"></script>
+  <script src="src/input/rhythm-pads.js"></script>
+  <script src="src/ui/board-lab.js"></script>
+</body>
+</html>

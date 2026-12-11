@@ -1,0 +1,278 @@
+:root { --ink:#f3ecff; --glow:#ffd879; --panel:rgba(20,26,51,.88); --edge:#6f78c9; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin:0; height:100%; overflow:hidden; background:#0b0f22; color:var(--ink);
+  font-family: "Segoe UI", system-ui, Roboto, sans-serif; user-select:none; -webkit-user-select:none; overscroll-behavior:none; }
+canvas#game { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+.hidden { display:none !important; }
+
+button { font:inherit; color:var(--ink); background:#2a3270; border:2px solid var(--edge); border-radius:14px;
+  padding:.7em 1.1em; cursor:pointer; touch-action:manipulation; min-height:48px; }
+/* Dec 4: plain buttons only. This shorthand used to reach the art plates too: it is more specific than .plate,
+   so on hover it reset their background size, position and repeat (half a plate, a gold swirl, or none). */
+button:not(.plate):not(.story-tap):hover { background:#38429a; }
+button:focus-visible { outline:3px solid var(--glow); outline-offset:2px; }
+button small { opacity:.75; font-size:.7em; }
+
+.screen { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:12px;
+  background:rgba(8,10,25,.45); overflow:auto; z-index:15; }
+.panel { background:var(--panel); border:2px solid var(--edge); border-radius:22px; padding:clamp(14px,3vh,28px) clamp(16px,4vw,36px);
+  max-width:560px; width:100%; text-align:center; box-shadow:0 0 40px rgba(255,216,121,.15); margin:auto; }
+.panel h1 { margin:.1em 0 0; font-size:clamp(2rem,8vh,3.4rem); color:var(--glow); text-shadow:0 0 18px rgba(255,216,121,.5); }
+.panel h2 { color:var(--glow); margin:.2em 0 .5em; }
+.eyebrow { margin:0; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; opacity:.8; }
+.sub { margin:.2em 0 .9em; opacity:.8; }
+.rule { background:rgba(255,216,121,.12); border:1px solid var(--glow); border-radius:12px; padding:.6em .8em; }
+.big { font-size:1.3rem; background:#7a5cff; border-color:#b9a8ff; width:100%; margin-bottom:10px; }
+.big:hover { background:#8f76ff; }
+.row { display:flex; gap:10px; margin:8px 0; }
+.row button { flex:1; }
+.keys, .note { font-size:.8rem; opacity:.75; margin:.6em 0 0; }
+
+#hud { position:fixed; top:8px; right:8px; display:flex; gap:8px; align-items:center; z-index:5; pointer-events:none;
+  flex-wrap:wrap; justify-content:flex-end; max-width:62vw; }
+#hud #btn-menu { pointer-events:auto; min-height:40px; padding:.3em .8em; }
+.chip { background:var(--panel); border:1px solid var(--edge); border-radius:999px; padding:.35em .9em; font-size:.9rem; }
+#hud-hint:empty { display:none; }
+.chip.tunnel { border-color:var(--glow); color:var(--glow); font-weight:600; }
+/* Dec 3 evening: one icon plaque for counts, the same on the menu (saved, top-right) and in the ride (this ride). */
+.plaque { display:flex; align-items:center; gap:clamp(8px,1.2vw,16px); padding:.3em .9em; border-radius:12px;
+  background:linear-gradient(180deg, rgba(74,31,120,.92), rgba(40,18,70,.92)); border:2px solid #d9a441;
+  box-shadow:0 0 0 1px rgba(0,0,0,.5), 0 2px 10px rgba(0,0,0,.45); color:#fff1c9; font-weight:700; }
+.plaque .pq { display:inline-flex; align-items:center; gap:5px; }
+.plaque img { height:clamp(18px,2.8vh,26px); width:auto; }
+.plaque b { color:var(--glow); min-width:1ch; font-size:clamp(.9rem,2.3vh,1.15rem); }
+.menu-plaque { position:absolute; top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right)); z-index:2; }
+.chip.count { display:flex; align-items:center; gap:5px; }
+.chip.count img { height:20px; width:auto; }
+.chip.count b { color:var(--glow); min-width:1ch; }
+/* Drawn key icon until key art exists */
+.key-icon { position:relative; display:inline-block; width:18px; height:10px; }
+.key-icon::before { content:""; position:absolute; left:0; top:0; width:7px; height:7px; border:2px solid #ffd54a; border-radius:50%; }
+.key-icon::after { content:""; position:absolute; left:10px; top:4px; width:8px; height:2px; background:#ffd54a; box-shadow:5px 2px 0 -0px #ffd54a; }
+.note a { color:#b9a8ff; }
+.saved { font-size:.85rem; margin:0 0 6px; opacity:.85; }
+.saved:empty { display:none; }
+@media (max-width:700px) { .chip.count span { display:none; } }
+.loading { font-size:.85rem; margin:0 0 6px; min-height:1.2em; opacity:.85; }
+.loading:empty { display:none; }
+button:disabled { opacity:.55; cursor:wait; }
+
+#debug { position:fixed; top:8px; left:8px; width:190px; background:rgba(5,8,20,.82); border:1px solid #44509a; border-radius:10px;
+  padding:8px 10px; font:12px/1.5 Consolas, "Courier New", monospace; z-index:20; pointer-events:none; }
+#debug.off { display:none; }
+.dbg-title { color:var(--glow); margin-bottom:4px; font-weight:bold; }
+.dbg-row { display:flex; justify-content:space-between; }
+.dbg-bar { position:relative; height:8px; background:#1b2150; border-radius:4px; margin:2px 0 4px; }
+.dbg-bar::after { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:#8890d8; }
+.dbg-bar i { position:absolute; top:0; bottom:0; left:50%; width:0; background:#7ee6a8; border-radius:4px; }
+.dbg-lanes { display:flex; gap:4px; margin:2px 0 4px; }
+.dbg-lanes i { flex:1; height:8px; background:#1b2150; border-radius:4px; }
+.dbg-lanes i.on { background:var(--glow); }
+#dbg-grab.on { color:#ff9ad5; }
+
+#touch { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:flex-end;
+  padding:10px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  z-index:10; pointer-events:none; }
+#touch .cluster { display:flex; gap:10px; align-items:flex-end; pointer-events:auto; }
+#touch .stack { display:flex; flex-direction:column; gap:8px; }
+.tbtn { display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:clamp(64px,16vmin,96px); min-height:clamp(56px,14vmin,84px); font-size:1.4rem; background:rgba(42,50,112,.78); touch-action:none; }
+.tbtn small { font-size:.6rem; letter-spacing:.08em; }
+.tbtn.down { background:#7a5cff; border-color:var(--glow); }
+.tbtn.grab { min-width:clamp(90px,24vmin,140px); min-height:clamp(90px,24vmin,140px); border-radius:50%;
+  font-size:1.1rem; font-weight:bold; background:rgba(214,120,40,.8); border-color:var(--glow); }
+
+/* How to Play: the tutorial clip is portrait (1024x1536), so it is sized by height to fit any screen. */
+.howto video { display:block; margin:0 auto 6px; height:min(62vh, 640px); max-width:100%; border-radius:14px;
+  border:2px solid var(--edge); background:#0b0f22; }
+
+/* Rhythm Ride song picker */
+.rr-pick { flex-wrap:wrap; }
+.rr-pick label { flex:1; min-width:120px; display:flex; flex-direction:column; gap:4px; font-size:.85rem; text-align:left; }
+.rr-pick select { font:inherit; color:var(--ink); background:#2a3270; border:2px solid var(--edge); border-radius:10px; padding:.45em .5em; min-height:44px; }
+
+/* ---- Dec 2 start flow: title, intro, menu (Director decisions A and F1) ---- */
+#fade { position:fixed; inset:0; background:#05060f; opacity:0; pointer-events:none; z-index:40; transition:opacity .45s ease; }
+#fade.on { opacity:1; pointer-events:auto; }
+
+/* The logo sits in the sky and Start above the cart, so neither covers the cart behind. */
+/* Plan part B: a dark night sky with the moon and a distant town; no ride or lane labels behind the title. */
+.screen.title { background:#070818 url("assets/ui/title-background.jpg") center / cover no-repeat; flex-direction:column;
+  justify-content:flex-start; padding-top:clamp(12px,5vh,60px); }
+.title .logo img { width:min(520px,62vw,62vh * 1.9); }
+.title-stack { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:clamp(10px,3vh,28px); }
+.logo { margin:0; line-height:0; }
+.logo img { width:min(560px,70vw,90vh); height:auto; filter:drop-shadow(0 0 24px rgba(190,160,255,.45)); }
+.wisps { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.wisp { position:absolute; width:clamp(50px,8vw,110px); opacity:0; animation:wisp-drift 14s ease-in-out infinite; }
+.wisp:nth-child(1) { left:8%;  top:62%; animation-delay:0s; }
+.wisp:nth-child(2) { left:78%; top:20%; animation-delay:-3s; animation-duration:17s; transform:scaleX(-1); }
+.wisp:nth-child(3) { left:22%; top:16%; animation-delay:-6s; animation-duration:19s; }
+.wisp:nth-child(4) { left:64%; top:70%; animation-delay:-9s; animation-duration:15s; }
+.wisp:nth-child(5) { left:45%; top:6%;  animation-delay:-2s; animation-duration:21s; }
+.wisp:nth-child(6) { left:88%; top:52%; animation-delay:-12s; animation-duration:16s; }
+@keyframes wisp-drift {
+  0%   { opacity:0;   translate:0 0; }
+  20%  { opacity:.85; }
+  50%  { opacity:.6;  translate:4vw -5vh; }
+  80%  { opacity:.8; }
+  100% { opacity:0;   translate:-2vw -11vh; }
+}
+@media (prefers-reduced-motion: reduce) { .wisp { animation:none; opacity:.6; } }
+
+/* Art buttons (Start and the menu): ONE plate picture per state, with the game's own text on top.
+   main.js points --plate, --plate-hover and --plate-down at the blank assets/ui/button-plate*.png (672 x 225,
+   same 224:75 shape as the original) once they load. Until then the original plate is used, and the span's
+   purple panel covers its baked-in "Start". Everything a plain <button> draws (colour, border, rounded corners,
+   padding, minimum height) is switched off, so nothing shows behind or around the plate. */
+/* Plan part B: the Director's final ElevenLabs plates (Dec 3), named directly. */
+:root { --plate:url("assets/ui/button-plate.png"); --plate-hover:url("assets/ui/button-plate-hover.png"); --plate-down:url("assets/ui/button-plate-pressed.png"); }
+/* Dec 3 (evening): the three plate pictures have slightly different shapes (the pressed one is flatter), so each
+   is fitted whole inside the button (contain) instead of being squeezed to one shape. The button has the normal
+   plate's shape (1546 x 480). All three are fetched when the page opens (main.js), so hovering never shows a
+   half-loaded plate. */
+/* Dec 4 (third attempt): all three plate pictures are stacked in the button at once (pressed, hover, normal), with
+   the same size and position rules. A state only moves the unused layers out of view; the picture never changes,
+   so nothing loads or redraws on hover or click. */
+.plate { position:relative; display:block; width:min(300px,62vw,38vh * 3); aspect-ratio:1546 / 480; min-height:0; padding:0;
+  border:none; border-radius:0; box-shadow:none; outline-offset:4px;
+  background-color:transparent; background-image:var(--plate-down), var(--plate-hover), var(--plate);
+  background-position:-9999px -9999px, -9999px -9999px, center; background-size:contain; background-repeat:no-repeat;
+  }
+/* .force-hover / .force-press: review screenshots only (?hover=<id>&press=<id>), since a headless browser cannot hover. */
+.plate:hover, .plate:focus-visible, .plate.force-hover { background-color:transparent; background-position:-9999px -9999px, center, -9999px -9999px; }
+.plate:active, .plate.force-press { background-color:transparent; background-position:center, -9999px -9999px, -9999px -9999px; }
+.plate:disabled { filter:grayscale(.6) brightness(.8); }
+.start-plate { width:min(320px,48vw); }
+.plate span { position:absolute; inset:17% 7%; display:flex; align-items:center; justify-content:center; border-radius:6px;
+  background:radial-gradient(ellipse at 50% 40%, #6c3a9e, #4a1f78); color:#fff1c9; font-weight:700;
+  font-size:clamp(.95rem,2.6vh,1.35rem); letter-spacing:.02em; text-shadow:0 1px 2px rgba(0,0,0,.6); }
+body.plate-blank .plate span { background:none; }
+.start-plate span { font-size:clamp(1.2rem,3.6vh,1.9rem); }
+
+/* Ghost Girl cheering during the cart ride (Director, Dec 3). Lower-left, against the screen edge, where the
+   meadow is: the track is narrower than the screen at this height, so she stays off the lanes. The bubble sits
+   ABOVE her (not beside), so it never reaches the left lane. On touch screens she moves up above LEFT/RIGHT. */
+#cheer { position:fixed; left:max(10px, env(safe-area-inset-left)); bottom:16vh; z-index:6; pointer-events:none;
+  display:flex; flex-direction:column; align-items:flex-start; gap:4px; opacity:0; transition:opacity .5s ease; }
+#cheer.on { opacity:1; }
+#cheer img { height:clamp(64px,15vh,140px); width:auto; filter:drop-shadow(0 0 10px rgba(190,160,255,.55)); }
+#cheer .bubble { margin:0; max-width:min(240px,20vw); padding:.45em .75em; border-radius:14px 14px 14px 4px;
+  background:rgba(255,248,232,.95); color:#3b2266; font-weight:700; font-size:clamp(.8rem,2.2vh,1.05rem); line-height:1.25;
+  box-shadow:0 2px 10px rgba(0,0,0,.35); }
+body.touch-on #cheer { bottom:calc(clamp(56px,14vmin,84px) + max(10px, env(safe-area-inset-bottom)) + 16px); }
+body.touch-on #cheer .bubble { max-width:min(200px,28vw); }
+@media (prefers-reduced-motion: reduce) { #cheer { transition:none; } }
+
+/* Plan part B: the empty counter room (2400 x 1350). */
+.screen.menu { background:#2a160c url("assets/ui/menu-background.jpg") center / cover no-repeat; }
+
+/* Story chapters (Director, Dec 3 evening): the clip or still page fills the screen (1920 x 1080 art, letterboxed
+   on other shapes); the caption sits on the gold story plate along the bottom. */
+.screen.story { background:#000; padding:0; overflow:hidden; }
+.story video, .story > img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+.story-caption { position:absolute; left:50%; bottom:clamp(8px,2.5vh,26px); transform:translateX(-50%); margin:0;
+  width:min(1200px,94vw); padding:clamp(14px,3.2vh,34px) clamp(36px,7vw,110px);
+  background:url("assets/ui/story-plate.png") center / 100% 100% no-repeat; color:#fff6df; text-align:center;
+  font-size:clamp(.85rem,2.5vh,1.4rem); line-height:1.4; text-shadow:0 1px 3px rgba(0,0,0,.8);
+  opacity:0; transition:opacity .5s ease; pointer-events:none; }
+.story-caption.on { opacity:1; }
+.story-skip { position:absolute; right:16px; bottom:16px; min-height:40px; z-index:3; opacity:0; pointer-events:none; transition:opacity .3s ease; }
+.story-skip.on { opacity:1; pointer-events:auto; }
+.story-tap { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(460px,80vw); aspect-ratio:3 / 1;
+  border:none; border-radius:0; background:url("assets/ui/story-plate.png") center / 100% 100% no-repeat; color:#fff1c9;
+  font-size:clamp(1.2rem,3.6vh,1.9rem); font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.7); z-index:2; }
+.story-tap:hover { background:url("assets/ui/story-plate.png") center / 100% 100% no-repeat; }
+@media (prefers-reduced-motion: reduce) { .story-caption, .story-skip { transition:none; } }
+.menu-stack { display:flex; flex-direction:column; align-items:center; gap:clamp(4px,1.4vh,12px);
+  padding:clamp(10px,2vh,20px) clamp(16px,3vw,28px); } /* Dec 3: no dark panel behind the plates */
+.menu-logo { width:min(260px,40vw,24vh * 1.9); height:auto; margin-bottom:4px; filter:drop-shadow(0 0 14px rgba(190,160,255,.5)); }
+.menu-stack .saved { margin:6px 0 0; }
+/* Dec 3: the two rides large; the rest smaller, in a grid, so seven buttons fit a laptop screen. */
+.menu-main { display:flex; flex-direction:column; align-items:center; gap:clamp(4px,1.2vh,10px); }
+.menu-main .plate { width:min(300px,62vw,15vh * 3); }
+.menu-more { display:grid; grid-template-columns:repeat(3, auto); gap:clamp(4px,1vh,8px) clamp(6px,1vw,12px); justify-content:center; }
+.plate.small { width:min(190px,30vw,10vh * 3); }
+.plate.small span { font-size:clamp(.75rem,2vh,1.05rem); }
+/* Before the unlock: the next ride glows; locked items look dim but still answer with a hint. */
+.plate.next { animation:plate-glow 1.6s ease-in-out infinite; }
+@keyframes plate-glow { 50% { filter:drop-shadow(0 0 12px rgba(255,216,121,.9)); } }
+@media (prefers-reduced-motion: reduce) { .plate.next { animation:none; filter:drop-shadow(0 0 10px rgba(255,216,121,.8)); } }
+.plate.locked { filter:grayscale(.7) brightness(.7); }
+/* Station plate before the unlock: "Station" with the progress under it, in small icon counts. */
+#btn-station span { flex-direction:column; gap:0; line-height:1.1; }
+#btn-station em { font-style:normal; }
+.st-progress { display:flex; gap:.45em; font-size:clamp(.55rem,1.45vh,.75rem); opacity:1; font-weight:600; }
+.st-progress:empty { display:none; }
+.st-progress i { display:inline-flex; align-items:center; gap:2px; font-style:normal; white-space:nowrap; }
+.st-progress img { height:1.2em; width:auto; }
+.st-progress .done { color:var(--glow); }
+.menu-hint:empty { display:none; }
+.menu-hint.flash { border-color:var(--glow); color:var(--glow); }
+.menu-hint { margin:6px 0 0; max-width:min(560px,90vw); text-align:center; font-size:.85rem; }
+body.locked .rr-pick, body.locked #btn-rr-song { display:none; }
+body:not(.locked) .rr-locked { display:none; }
+
+/* The station lights up (part A): three pictures cross-fade, then the First Visitor and the card. */
+.screen.station { background:#05060f; padding:0; overflow:hidden; cursor:pointer; }
+.st-pic { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.4s ease; }
+.station.s-off .st-pic-off, .station.s-building .st-pic-building, .station.s-all .st-pic-all { opacity:1; }
+/* A soft, see-through figure on the platform, a little right of centre. */
+.st-visitor { position:absolute; left:58%; bottom:14%; height:min(46vh, 520px); width:auto; transform:translateX(-50%);
+  opacity:0; transition:opacity 2s ease; filter:drop-shadow(0 0 24px rgba(200,220,255,.8)); pointer-events:none; }
+.station.s-visitor .st-visitor { opacity:.72; }
+/* Dec 3 evening: the card is the gold story plate (assets/ui/story-plate.png) along the bottom, like the story captions. */
+.st-card { position:absolute; left:50%; bottom:clamp(8px,2.5vh,26px); transform:translateX(-50%); width:min(1100px,94vw); text-align:center;
+  background:url("assets/ui/story-plate.png") center / 100% 100% no-repeat; color:#fff6df; text-shadow:0 1px 3px rgba(0,0,0,.8);
+  padding:clamp(14px,3.2vh,34px) clamp(36px,7vw,110px); opacity:0; pointer-events:none; transition:opacity .8s ease; }
+.st-card h2 { color:var(--glow); margin:0 0 .2em; font-size:clamp(1.1rem,3.4vh,1.8rem); }
+.st-card p { margin:.15em 0; font-size:clamp(.85rem,2.4vh,1.3rem); line-height:1.35; }
+.st-more { font-weight:700; color:#fff1c9; }
+.st-card .st-go { font-size:clamp(.7rem,1.8vh,.95rem); opacity:.8; }
+/* The route and lantern picker over the lit station (after the unlock). */
+.st-picker { position:absolute; left:50%; bottom:clamp(8px,3vh,36px); transform:translateX(-50%); width:min(980px,96vw);
+  display:none; flex-direction:column; align-items:center; gap:clamp(2px,.8vh,8px); }
+.station.s-pick { cursor:default; }
+.station.s-pick .st-picker { display:flex; }
+.station.s-pick .st-card, .station.s-pick .st-skip { display:none; }
+.st-picker h3 { margin:0; color:var(--glow); font-size:clamp(.9rem,2.6vh,1.3rem); text-shadow:0 1px 4px #000, 0 0 12px rgba(0,0,0,.8); }
+.pick-row { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(4px,1vh,8px) clamp(6px,1vw,12px); }
+.pick-row .plate.small { width:min(170px,18vw,9vh * 3); }
+.pick-row #btn-pick-go { width:min(240px,30vw,12vh * 3); }
+/* The chosen option shows the pressed plate and a tick (no filters on plates, plan part B). */
+.plate.picked, .plate.picked:hover { background-position:center, -9999px -9999px, -9999px -9999px; }
+.plate.picked span::before { content:"\2713\00a0"; color:var(--glow); }
+.station.s-card .st-card { opacity:1; pointer-events:auto; }
+.st-skip { position:absolute; right:16px; bottom:12px; margin:0; font-size:.85rem; opacity:.75; }
+.station.s-card .st-skip { display:none; }
+.station.s-now * { transition:none !important; }
+@media (prefers-reduced-motion: reduce) { .st-pic, .st-visitor, .st-card { transition-duration:.01s; } }
+
+.screen.intro { background:#05060f; padding:0; }
+.intro video { height:100vh; max-width:100vw; object-fit:contain; display:block; }
+.intro .skip { position:absolute; right:16px; bottom:16px; min-height:40px; z-index:2; }
+
+/* Balance board help (Cat Girl presents) */
+.board-help { max-width:680px; text-align:left; }
+.board-help h2 { text-align:center; }
+.board-help h3 { color:var(--glow); margin:.8em 0 .3em; font-size:1rem; }
+.board-help ol, .board-help ul { margin:.2em 0; padding-left:1.4em; line-height:1.45; font-size:.95rem; }
+.bh-top { display:flex; gap:14px; align-items:center; }
+.bh-cat { width:clamp(90px,18vw,150px); height:auto; flex:none; }
+.board-help .back { display:block; margin:14px auto 0; }
+.bh-setup { margin:.2em 0 .4em; font-size:.95rem; line-height:1.45; }
+
+/* Short landscape phones */
+@media (max-height:420px) { .panel { padding:10px 16px; } .sub { margin-bottom:.4em; } .keys, .note { display:none; } }
+
+/* Phone held upright during a ride: ask for landscape (the game also requests a landscape lock on Start). */
+#rotate { display:none; position:fixed; inset:0; z-index:30; align-items:center; justify-content:center; text-align:center;
+  background:rgba(11,15,34,.94); color:var(--ink); font-size:1.15rem; padding:24px; }
+#rotate .turn-icon { font-size:3.2rem; display:inline-block; animation:turn 2.4s ease-in-out infinite; }
+@keyframes turn { 0%,25% { transform:rotate(0); } 60%,100% { transform:rotate(-90deg); } }
+/* Plan part C3, fixed after the Director's play test (Dec 3): main.js sets body.ask-rotate only on a touch screen
+   that really is portrait (taller than wide), never during a story clip, and a tap dismisses it. */
+body.ask-rotate #rotate { display:flex; cursor:pointer; }
+#rotate .rotate-dismiss { display:block; margin-top:14px; font-size:.85rem; opacity:.7; }
+/* PICO port: the controller's menu highlight (src/input/pico-controller.js). */
+.pico-focus { outline:3px solid #ffd86b; outline-offset:4px; box-shadow:0 0 18px rgba(255,216,107,.75); border-radius:12px; }

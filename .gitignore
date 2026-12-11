@@ -1,0 +1,26 @@
+# Scratch output from local test runs (regenerated every run)
+tests/last-run.txt
+tests/syntax-run.txt
+tests/git-check.txt
+tests/fetch-result.txt
+tests/merge-result.txt
+
+# Files the Director marked for deletion (kept on disk, not published)
+assets/track-world/tunnel/_to_delete/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Held back from the public repo until the Director reviews them for personal information
+# (see docs/PUBLISH_CHECKLIST.md, step 0). Delete a line to include that file.
+docs/Spirit_Town_Duet_Channel_Transcript_2026-11-26.md
+docs/EMERGENCY_KIRO_HANDOFF_2026-11-26.txt
+docs/recovered-records/
+
+# NOTE: never add .kiro/ here. The contest requires /.kiro in the public repo.
+tests/commit-result.txt
+
+# APK build output (the APK is attached to a GitHub release, not committed)
+build/

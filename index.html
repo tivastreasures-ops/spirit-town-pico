@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#141a33">
+  <title>Spirit Town</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="plate-blank">
+  <canvas id="game" aria-label="Rail cart ride"></canvas>
+
+  <!-- Input debug readout (toggle with F3 or the Debug button) -->
+  <div id="debug" class="off"><!-- plan part C2: off by default; Settings or F3 shows it -->
+    <div class="dbg-title">INPUT DEBUG <span id="dbg-fps"></span></div>
+    <div class="dbg-row"><span>speed</span><b id="dbg-speed">0.00</b></div>
+    <div class="dbg-bar"><i id="dbg-speed-bar"></i></div>
+    <div class="dbg-row"><span>lane</span><b id="dbg-lane">1</b></div>
+    <div class="dbg-lanes"><i></i><i></i><i></i></div>
+    <div class="dbg-row"><span>grab</span><b id="dbg-grab">false</b></div>
+    <div class="dbg-row"><span>sources</span><b id="dbg-src">-</b></div>
+    <div class="dbg-row"><span>art</span><b id="dbg-art">-</b></div>
+    <div class="dbg-row"><span>route</span><b id="dbg-route">open</b></div>
+    <div class="dbg-row"><span>worst 5s</span><b id="dbg-worst">-</b></div>
+    <div class="dbg-row"><span>board</span><b id="dbg-board">-</b></div>
+    <div class="dbg-row"><span>board x/y</span><b id="dbg-board-xy">-</b></div>
+  </div>
+
+  <!-- Phones held upright during a ride: asks for landscape (shown by CSS only) -->
+  <div id="rotate" aria-live="polite"><div><div class="turn-icon" aria-hidden="true">&#128241;</div><p>Turn your phone sideways to play</p><span class="rotate-dismiss">Tap to close</span></div></div>
+
+  <!-- HUD during the ride -->
+  <div id="hud" class="hidden">
+    <button id="btn-menu" class="chip" type="button">&#9664; Menu</button>
+    <!-- Dec 3 evening: this ride's counts on one plaque, the same style as the menu's saved-items plaque -->
+    <div class="plaque" aria-label="Collected this ride">
+      <span class="pq" title="Lanterns this ride"><img src="assets/props/ui/icon-lanterns.png" alt="Lanterns" onerror="this.remove()"><b id="hud-lanterns">0</b></span>
+      <span class="pq" title="Gems this ride"><img src="assets/props/ui/icon-gems.png" alt="Gems" onerror="this.remove()"><b id="hud-gems">0</b></span>
+      <span class="pq" title="Keys this ride"><i class="key-icon" aria-label="Keys"></i><b id="hud-keys">0</b></span>
+    </div>
+    <div class="chip" id="hud-hint"></div>
+    <div class="chip tunnel hidden" id="hud-tunnel"></div>
+    <button class="chip hidden" id="btn-hud-recentre" type="button" title="Re-centre the Balance Board (C)">Re-centre</button>
+    <div class="chip hidden" id="hud-board" aria-live="polite"></div>
+  </div>
+
+  <!-- Fade between screens (title -> tutorial -> menu) -->
+  <div id="fade" aria-hidden="true"></div>
+
+  <!-- Title (Director, Dec 2): the logo, drifting wisps and one Start button. Nothing else.
+       The art loader (main.js) swaps in the cleaner assets/ui/ versions when they arrive. -->
+  <section id="screen-title" class="screen title">
+    <!-- Dec 3 plan, part B: the four new wisps drift over the night sky (title-background.jpg, in styles.css) -->
+    <div class="wisps" aria-hidden="true">
+      <img class="wisp" alt="" src="assets/ui/wisp-1.png"><img class="wisp" alt="" src="assets/ui/wisp-2.png">
+      <img class="wisp" alt="" src="assets/ui/wisp-3.png"><img class="wisp" alt="" src="assets/ui/wisp-4.png">
+      <img class="wisp" alt="" src="assets/ui/wisp-2.png"><img class="wisp" alt="" src="assets/ui/wisp-1.png">
+    </div>
+    <div class="title-stack">
+      <h1 class="logo"><img id="logo-img" src="assets/ui/spirit-town-logo.png" alt="Spirit Town"></h1>
+      <button id="btn-start" class="plate start-plate" type="button"><span>&#9654; Start</span></button>
+      <p class="loading" id="loading" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Story chapters (Director, Dec 3 evening; src/ui/story.js): a clip with its own narration, or the still page
+       plus its narration mp3 as the fallback. Captions on the gold story plate. "Skip ›" appears after 1 s. -->
+  <section id="screen-story" class="screen story hidden" aria-label="Story">
+    <video id="story-video" playsinline preload="auto"></video>
+    <img id="story-img" class="hidden" alt="">
+    <button id="story-tap" class="story-tap hidden" type="button"><span>Tap to begin</span></button>
+    <p class="story-caption" id="story-caption"></p>
+    <button id="btn-story-skip" class="chip story-skip" type="button">Skip &#8250;</button>
+  </section>
+
+  <!-- First launch only: the 20 s tutorial, then a fade into the menu. Later it lives under How to Play. -->
+  <section id="screen-intro" class="screen intro hidden">
+    <video id="intro-video" src="assets/tutorial/tutorial-20s.mp4" poster="assets/tutorial/still_intro.jpg" playsinline preload="none"></video>
+    <button id="btn-intro-skip" class="chip skip" type="button">Skip &#9654;&#9654;</button>
+  </section>
+
+  <!-- Menu (Director, Dec 2): art buttons over the lit station -->
+  <section id="screen-menu" class="screen menu hidden">
+    <!-- Dec 3 evening: everything saved, on one icon plaque in the top-right corner (filled by main.js) -->
+    <div class="plaque menu-plaque" id="saved-plaque" aria-label="Saved collection">
+      <span class="pq" title="Lanterns saved"><img src="assets/props/ui/icon-lanterns.png" alt="Lanterns" onerror="this.remove()"><b id="pq-lantern">0</b></span>
+      <span class="pq" title="Gems saved"><img src="assets/props/ui/icon-gems.png" alt="Gems" onerror="this.remove()"><b id="pq-gem">0</b></span>
+      <span class="pq" title="Keys saved"><i class="key-icon" aria-label="Keys"></i><b id="pq-key">0</b></span>
+      <span class="pq" title="Rare stars saved"><img src="assets/gems/gem-pink-heart.png" alt="Stars" onerror="this.remove()"><b id="pq-star">0</b></span>
+    </div>
+    <div class="menu-stack">
+      <img class="menu-logo" id="menu-logo" src="assets/ui/spirit-town-logo.png" alt="Spirit Town">
+      <!-- The two rides, large. Before the unlock the next one to play glows (Director's plan, Dec 3). -->
+      <div class="menu-main">
+        <button id="btn-cart" class="plate" type="button"><span>Cart Ride</span></button>
+        <button id="btn-rhythm" class="plate" type="button"><span>Rhythm Ride</span></button>
+      </div>
+      <div class="menu-more">
+        <button id="btn-story" class="plate small" type="button"><span>Story</span></button>
+        <button id="btn-howto" class="plate small" type="button"><span>How to Play</span></button>
+        <button id="btn-board-help" class="plate small" type="button"><span>Balance Board</span></button>
+        <button id="btn-settings" class="plate small" type="button"><span>Settings</span></button>
+        <!-- Before the unlock the plate shows the progress (main.js fills .st-progress) -->
+        <button id="btn-station" class="plate small" type="button"><span><em>Station</em><small class="st-progress" id="st-progress"></small></span></button>
+      </div>
+      <p class="menu-hint chip" id="menu-hint"></p>
+    </div>
+  </section>
+
+  <!-- The station lights up (Director's plan, Dec 3, part A): src/ui/station.js switches the classes -->
+  <section id="screen-station" class="screen station hidden" aria-label="The station lights up">
+    <img class="st-pic st-pic-off" alt="" src="assets/station/station-lights-off.png">
+    <img class="st-pic st-pic-building" alt="" src="assets/station/station-building-lit.png">
+    <img class="st-pic st-pic-all" alt="The station, all lit up" src="assets/station/station-all-lit.png">
+    <img class="st-visitor" alt="The First Visitor" src="assets/characters/first-visitor/first-visitor.png">
+    <!-- Dec 3 evening: the card is the gold story plate along the bottom, so the lit station and visitor stay in view -->
+    <div class="st-card">
+      <h2>The station is lit!</h2>
+      <p>A first visitor has arrived in Spirit Town. Every ride, route and song is open now.</p>
+      <p class="st-more">Spirit Town is still being built. More is coming soon.</p>
+      <p class="st-go">Tap or press any key to go on</p>
+    </div>
+    <p class="st-skip">Tap or press any key to skip</p>
+    <!-- After the unlock, the Station button opens this picker over the lit station (Director, Dec 3 evening) -->
+    <div class="st-picker" id="st-picker">
+      <h3>Which way tonight?</h3>
+      <div class="pick-row" id="pick-route">
+        <button class="plate small" type="button" data-route="cave"><span>Crystal Cave</span></button>
+        <button class="plate small" type="button" data-route="alt"><span>Waterfall</span></button>
+      </div>
+      <h3>Which lanterns?</h3>
+      <div class="pick-row" id="pick-lantern">
+        <button class="plate small" type="button" data-lantern="amber"><span>Amber</span></button>
+        <button class="plate small" type="button" data-lantern="teal"><span>Teal</span></button>
+        <button class="plate small" type="button" id="pick-pink" data-lantern="pink"><span>Pink</span></button>
+        <button class="plate small" type="button" data-lantern="violet"><span>Violet</span></button>
+        <button class="plate small" type="button" data-lantern="none"><span>All colours</span></button>
+      </div>
+      <div class="pick-row">
+        <button class="plate" type="button" id="btn-pick-go"><span>Ride!</span></button>
+        <button class="plate small" type="button" id="btn-pick-back"><span>&#9664; Menu</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings (Director, Dec 1): music, collection sounds, and re-centring the Balance Board.
+       Dec 2: the old title-screen switches (touch, debug, GRAB hint, clear) live here now. -->
+  <section id="screen-settings" class="screen hidden">
+    <div class="panel">
+      <h2>Settings</h2>
+      <div class="row">
+        <button id="btn-touch" type="button">Touch controls: auto</button>
+        <button id="btn-debug" type="button">Debug: off</button>
+      </div>
+      <div class="row">
+        <button id="btn-grabhint" type="button">GRAB hint: on</button>
+        <button id="btn-clear" type="button">Clear saved items</button>
+      </div>
+
+      <div class="row hidden" id="music-row">
+        <button id="btn-music" type="button">Music: on</button>
+      </div>
+      <div class="row hidden" id="ride-music-row">
+        <button id="btn-ride-music" type="button">Music during the ride: on</button>
+      </div>
+      <div class="row">
+        <button id="btn-sounds" type="button">Sound effects: on</button>
+      </div>
+      <div class="row hidden" id="settings-board-row">
+        <button id="btn-recentre" type="button">Re-centre Balance Board</button>
+      </div>
+      <p class="saved hidden board-status" aria-live="polite"></p>
+      <p class="note hidden" id="recentre-note">Re-centre any time, even mid-ride: press C, or the Re-centre button at the top of the ride. Sit comfortably for 3 seconds.</p>
+      <p class="note">F3 shows the input readout. <a href="board-lab.html">Board Lab</a> tests a balance board on its own (close the game first).</p>
+      <button class="back" type="button">&#9664; Back to menu</button>
+    </div>
+  </section>
+
+  <!-- Balance board help (Director, Dec 2, item C): Cat Girl presents. Generic "balance board" in the copy;
+       the only brand name is the device name the player sees in the pairing list. Keys and touch stay the default. -->
+  <section id="screen-board" class="screen hidden">
+    <div class="panel board-help">
+      <h2>Ride with a balance board</h2>
+      <div class="bh-top">
+        <img class="bh-cat" src="assets/characters/cat-girl/cat-girl-on-board.png" alt="Cat Girl sitting on a balance board" onerror="this.remove()">
+        <p>Keys and touch always work. A balance board is an extra way to ride, and it's still being tried out.</p>
+      </div>
+      <h3>1. Pair it (once)</h3>
+      <ol>
+        <li>On Windows, press <b>Win + R</b>, type <b>devicepairingwizard</b> and press Enter. (The normal Bluetooth screen often asks for a PIN and fails. If the board is already listed in Bluetooth settings, remove it first.)</li>
+        <li>Open the battery cover under the board and press the small red <b>SYNC</b> button.</li>
+        <li>Choose <b>Nintendo RVL-WBC-01</b> (or a similar Nintendo name, or a keyboard icon) in the wizard. If it asks for a PIN, leave it blank and continue.</li>
+      </ol>
+      <h3>2. Connect it here</h3>
+      <ol start="4">
+        <li>Use <b>Chrome or Edge on a computer</b>. Phones, Firefox and Safari can't connect.</li>
+        <li>Close anything else using the board, such as Board Lab.</li>
+        <li>Press <b>Connect balance board</b> and pick the Nintendo board from the list (it may show as <b>Nintendo RVL-WBC-01</b> or a similar name).</li>
+        <li>Sit still for 3 seconds while it learns your resting spot. <b>Board ready</b> means it's connected.</li>
+      </ol>
+      <div class="row hidden" id="board-row">
+        <button id="btn-board" type="button">Connect balance board</button>
+      </div>
+      <p class="saved hidden board-status" aria-live="polite"></p>
+      <p class="note hidden" id="board-unsupported">This browser can't connect a balance board. Use Chrome or Edge on a computer.</p>
+      <h3>3. Two ways to ride</h3>
+      <p class="bh-setup"><b>Seated setup:</b> put the board flat on the floor in front of your chair, with your heels and toes both on the board.</p>
+      <ul>
+        <li><b>Sitting on the board:</b> lean left or right to change lane. Lean forward to speed up, back to slow down.</li>
+        <li><b>Feet on the board, sitting in a chair:</b> press with your toes to speed up, your heels to slow down, and shift your weight left or right to change lane.</li>
+        <li>Lanterns, keys and gems in your lane are grabbed for you.</li>
+        <li><b>Rhythm Ride:</b> press a corner: left toes, left heel, right heel, right toes.</li>
+      </ul>
+      <h3>If it doesn't work</h3>
+      <ul>
+        <li>The list is empty: the board isn't paired. Do steps 1 to 3 again.</li>
+        <li>The cart steers on its own: press <b>C</b> or <b>Re-centre</b>, then sit back with your hands off for 3 seconds until you see <b>Centred &#10003;</b>.</li>
+      </ul>
+      <button class="back" type="button">&#9664; Back to menu</button>
+    </div>
+  </section>
+
+  <!-- How to Play: Ghost Girl's 20 s tutorial (assets/tutorial/tutorial-20s.mp4, portrait, with sound) -->
+  <section id="screen-howto" class="screen hidden">
+    <div class="panel howto">
+      <h2>How to Play</h2>
+      <video id="howto-video" src="assets/tutorial/tutorial-20s.mp4" poster="assets/tutorial/still_intro.jpg"
+             controls playsinline preload="none"></video>
+      <p class="note" id="howto-missing" hidden>The tutorial video could not load. Keys: W/S speed, A/D lanes, Space grab.</p>
+      <div class="row">
+        <button id="btn-howto-ride" type="button" class="big">Start Cart Ride</button>
+        <button class="back" type="button">&#9664; Back to menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rhythm Ride (Build 04): a separate ride through the haunted hallway. The cart ride stays. -->
+  <section id="screen-rhythm" class="screen hidden">
+    <div class="panel">
+      <p class="eyebrow">the haunted hallway</p>
+      <h2>Rhythm Ride</h2>
+      <p class="sub">Press each glowing floorboard as it reaches the line. Nothing is lost if you miss.</p>
+      <div class="row">
+        <button id="btn-rr-tutorial" type="button">Tutorial <small>(gentle, 1 min)</small></button>
+        <button id="btn-rr-quick" type="button">Quick Play <small>(1 min)</small></button>
+      </div>
+      <div class="row rr-pick">
+        <label>Song <select id="rr-song">
+          <option value="the_entertainer">The Entertainer</option>
+          <option value="maple_leaf_rag">Maple Leaf Rag</option>
+          <option value="frog_legs_rag">Frog Legs Rag</option>
+        </select></label>
+        <label>Style <select id="rr-style">
+          <option value="piano">Piano</option><option value="organ">Organ</option><option value="swing">Swing</option>
+          <option value="rock">Rock</option><option value="pop">Pop</option><option value="electro_swing">Electro swing</option>
+          <option value="country">Country</option><option value="kpop">K-pop</option>
+        </select></label>
+        <label>Level <select id="rr-level">
+          <option value="0">Easy</option><option value="1">Medium</option><option value="2">Hard</option>
+        </select></label>
+      </div>
+      <button id="btn-rr-song" type="button" class="big">Play this song <small id="rr-length"></small></button>
+      <p class="note rr-locked" id="rr-locked">More songs open when you light the station.</p>
+      <p class="loading" id="rr-loading" aria-live="polite"></p>
+      <p class="keys">Keys: D F J K or the arrow keys &middot; Touch: tap the floorboard &middot; Balance Board: press a corner (left toes, left heel, right heel, right toes) &middot; Esc to stop</p>
+      <button class="back" type="button">&#9664; Back to menu</button>
+    </div>
+  </section>
+
+  <!-- Rhythm Ride results: kind words only, no grades -->
+  <section id="screen-rhythm-done" class="screen hidden">
+    <div class="panel">
+      <h2 id="rr-done-title">Lovely dancing!</h2>
+      <p id="rr-done-text"></p>
+      <div class="row">
+        <button id="btn-rr-again" type="button">Play again</button>
+        <button id="btn-rr-menu" type="button">More songs</button>
+      </div>
+      <button class="back" type="button">&#9664; Back to menu</button>
+    </div>
+  </section>
+
+  <!-- Ghost Girl cheering during the cart ride (Director, Dec 3): lower-left, clear of the lanes and touch buttons -->
+  <div id="cheer" class="hidden" aria-live="polite">
+    <p class="bubble"></p>
+    <img alt="Ghost Girl" src="assets/temp/spirit-town-sprites/ghost-girl-conductor/conductor-welcome.png">
+  </div>
+
+  <!-- On-screen touch controls (shown during the ride on touch devices) -->
+  <div id="touch" class="hidden">
+    <div class="cluster">
+      <button class="tbtn" data-action="laneLeft" type="button">&#9664;<small>LEFT</small></button>
+      <button class="tbtn" data-action="laneRight" type="button">&#9654;<small>RIGHT</small></button>
+    </div>
+    <div class="cluster">
+      <div class="stack">
+        <button class="tbtn" data-action="faster" type="button">&#9650;<small>FASTER</small></button>
+        <button class="tbtn" data-action="slower" type="button">&#9660;<small>SLOWER</small></button>
+      </div>
+      <button class="tbtn grab" data-action="grab" type="button">GRAB</button>
+    </div>
+  </div>
+
+  <!-- Plain scripts (no modules) so index.html also works by double-click from disk. -->
+  <script src="src/input/input-interface.js"></script>
+  <script src="src/input/keyboard.js"></script>
+  <script src="src/input/touch.js"></script>
+  <script src="src/input/wii-board.js"></script>
+  <script src="src/input/board.js"></script>
+  <script src="src/input/rhythm-pads.js"></script>
+  <script src="src/input/pico-controller.js"></script>
+  <script src="src/game/config.js"></script>
+  <script src="src/game/rng.js"></script>
+  <script src="src/game/scenery.js"></script>
+  <script src="src/game/assets.js"></script>
+  <script src="src/game/inventory.js"></script>
+  <script src="src/game/ride.js"></script>
+  <script src="src/game/render.js"></script>
+  <script src="src/game/audio.js"></script>
+  <script src="src/game/beatmaps-data.js"></script>
+  <script src="src/game/rhythm.js"></script>
+  <script src="src/game/rhythm-render.js"></script>
+  <script src="src/game/rhythm-game.js"></script>
+  <script src="src/ui/debug.js"></script>
+  <script src="src/ui/cheer.js"></script>
+  <script src="src/game/unlock.js"></script>
+  <script src="src/ui/station.js"></script>
+  <script src="src/ui/story.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

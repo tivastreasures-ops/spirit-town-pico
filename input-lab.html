@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Town - Input Lab (gamepad test)</title>
+  <style>
+    body { margin:0; padding:16px; background:#0b0f22; color:#f3ecff; font-family:"Segoe UI", system-ui, sans-serif; }
+    h1 { color:#ffd879; margin:0 0 4px; font-size:1.6rem; }
+    .help { max-width:900px; opacity:.85; line-height:1.5; }
+    .help ol { margin:6px 0 10px 20px; padding:0; }
+    .pad { background:#141a33; border:1px solid #6f78c9; border-radius:12px; padding:12px 14px; margin:12px 0; max-width:900px; }
+    .pad h2 { margin:0 0 6px; font-size:1rem; color:#ffd879; word-break:break-all; }
+    .meta { font:12px/1.5 Consolas, monospace; opacity:.85; margin-bottom:8px; }
+    .axis { display:grid; grid-template-columns:70px 1fr 70px; gap:8px; align-items:center; font:12px Consolas, monospace; margin:3px 0; }
+    .bar { position:relative; height:12px; background:#1b2150; border-radius:6px; }
+    .bar::after { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:#8890d8; }
+    .bar i { position:absolute; top:0; bottom:0; background:#7ee6a8; border-radius:6px; }
+    .buttons { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .btn { font:12px Consolas, monospace; padding:4px 7px; border-radius:6px; background:#1b2150; border:1px solid #44509a; }
+    .btn.on { background:#7a5cff; border-color:#ffd879; }
+    button { font:inherit; color:#f3ecff; background:#2a3270; border:2px solid #6f78c9; border-radius:10px; padding:.5em 1em; cursor:pointer; }
+    button:disabled { opacity:.5; cursor:wait; }
+    #none { padding:14px; border:1px dashed #6f78c9; border-radius:12px; max-width:900px; }
+    .status { margin:8px 0; min-height:1.3em; }
+    a { color:#b9a8ff; }
+  </style>
+</head>
+<body>
+  <h1>Input Lab: gamepad test</h1>
+  <div class="help">
+    This page shows every controller your browser can see. It installs nothing and doesn't change any settings.
+    <ol>
+      <li>Start the Wii Balance Board transmitter on this PC as usual, and sit with your feet on the board.</li>
+      <li>Press the board's button or lean a little. Browsers only show a controller after it's used once.</li>
+      <li>Lean forward, back, left and right, and watch which bars move.</li>
+      <li>Optional: press <b>Save a 10-second sample</b>, sit still for 3 seconds, then lean each way. A file downloads for calibration.</li>
+    </ol>
+    <a href="index.html">&#9664; Back to the game</a>
+  </div>
+  <p class="status" id="status"></p>
+  <button id="sample" type="button">Save a 10-second sample</button>
+  <div id="none">No controller seen yet. Press a button on it or move it.</div>
+  <div id="pads"></div>
+  <script src="src/ui/input-lab.js"></script>
+</body>
+</html>

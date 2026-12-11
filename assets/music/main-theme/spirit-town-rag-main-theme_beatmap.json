@@ -1,0 +1,1912 @@
+{
+ "song": "spirit-town-rag",
+ "version": "main-theme",
+ "bpm": 104,
+ "seconds_per_beat": 0.5769,
+ "time_signature": "2/4",
+ "grid_offset_beats": 1.0907,
+ "grid_offset_sec": 0.629,
+ "duration_sec": 60.03,
+ "beats": [
+  0.629,
+  1.206,
+  1.783,
+  2.36,
+  2.937,
+  3.514,
+  4.091,
+  4.668,
+  5.245,
+  5.822,
+  6.398,
+  6.975,
+  7.552,
+  8.129,
+  8.706,
+  9.283,
+  9.86,
+  10.437,
+  11.014,
+  11.591,
+  12.168,
+  12.745,
+  13.322,
+  13.898,
+  14.475,
+  15.052,
+  15.629,
+  16.206,
+  16.783,
+  17.36,
+  17.937,
+  18.514,
+  19.091,
+  19.668,
+  20.245,
+  20.822,
+  21.398,
+  21.975,
+  22.552,
+  23.129,
+  23.706,
+  24.283,
+  24.86,
+  25.437,
+  26.014,
+  26.591,
+  27.168,
+  27.745,
+  28.322,
+  28.898,
+  29.475,
+  30.052,
+  30.629,
+  31.206,
+  31.783,
+  32.36,
+  32.937,
+  33.514,
+  34.091,
+  34.668,
+  35.245,
+  35.822,
+  36.398,
+  36.975,
+  37.552,
+  38.129,
+  38.706,
+  39.283,
+  39.86,
+  40.437,
+  41.014,
+  41.591,
+  42.168,
+  42.745,
+  43.322,
+  43.898,
+  44.475,
+  45.052,
+  45.629,
+  46.206,
+  46.783,
+  47.36,
+  47.937,
+  48.514,
+  49.091,
+  49.668,
+  50.245,
+  50.822,
+  51.398,
+  51.975,
+  52.552,
+  53.129,
+  53.706,
+  54.283,
+  54.86,
+  55.437,
+  56.014,
+  56.591,
+  57.168,
+  57.745,
+  58.322,
+  58.898,
+  59.475
+ ],
+ "downbeats": [
+  0.629,
+  1.783,
+  2.937,
+  4.091,
+  5.245,
+  6.398,
+  7.552,
+  8.706,
+  9.86,
+  11.014,
+  12.168,
+  13.322,
+  14.475,
+  15.629,
+  16.783,
+  17.937,
+  19.091,
+  20.245,
+  21.398,
+  22.552,
+  23.706,
+  24.86,
+  26.014,
+  27.168,
+  28.322,
+  29.475,
+  30.629,
+  31.783,
+  32.937,
+  34.091,
+  35.245,
+  36.398,
+  37.552,
+  38.706,
+  39.86,
+  41.014,
+  42.168,
+  43.322,
+  44.475,
+  45.629,
+  46.783,
+  47.937,
+  49.091,
+  50.245,
+  51.398,
+  52.552,
+  53.706,
+  54.86,
+  56.014,
+  57.168,
+  58.322,
+  59.475
+ ],
+ "swing_applied": false,
+ "tiers": "easy = notes on a beat; medium = easy + off-beat 8th notes; hard = all melody notes (this theme is straight 8ths with no 16ths, so hard == medium)",
+ "source": "derived from the mp3 audio by software (no MIDI exists for this track). Timing is measured and aligned to the audio. Pitch is an estimate and may be off; do not use it for lane assignment without checking.",
+ "notes": [
+  {
+   "time": 0.629,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 0.0,
+   "bar": 1,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 0.918,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 0.5,
+   "bar": 1,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 1.206,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 1.0,
+   "bar": 1,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 1.495,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 1.5,
+   "bar": 1,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 1.783,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 2.0,
+   "bar": 2,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 2.072,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 2.5,
+   "bar": 2,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 2.36,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 3.0,
+   "bar": 2,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 2.648,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 3.5,
+   "bar": 2,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 2.937,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 4.0,
+   "bar": 3,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 3.225,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 4.5,
+   "bar": 3,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 3.514,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 5.0,
+   "bar": 3,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 3.802,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 5.5,
+   "bar": 3,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 4.091,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 6.0,
+   "bar": 4,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 4.379,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 6.5,
+   "bar": 4,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 4.668,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 7.0,
+   "bar": 4,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 4.956,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 7.5,
+   "bar": 4,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 5.245,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 8.0,
+   "bar": 5,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 5.533,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 8.5,
+   "bar": 5,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 5.822,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 9.0,
+   "bar": 5,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 6.11,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 9.5,
+   "bar": 5,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 6.398,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 10.0,
+   "bar": 6,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 6.687,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 10.5,
+   "bar": 6,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 6.975,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 11.0,
+   "bar": 6,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 7.264,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 11.5,
+   "bar": 6,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 7.552,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 12.0,
+   "bar": 7,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 7.841,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 12.5,
+   "bar": 7,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 8.129,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 13.0,
+   "bar": 7,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 8.418,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 13.5,
+   "bar": 7,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 8.706,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 14.0,
+   "bar": 8,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 8.995,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 14.5,
+   "bar": 8,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 9.283,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 15.0,
+   "bar": 8,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 9.572,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 15.5,
+   "bar": 8,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 9.86,
+   "duration": 0.288,
+   "pitch": 91,
+   "beat": 16.0,
+   "bar": 9,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 10.148,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 16.5,
+   "bar": 9,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 10.437,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 17.0,
+   "bar": 9,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 10.725,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 17.5,
+   "bar": 9,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 11.014,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 18.0,
+   "bar": 10,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 11.302,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 18.5,
+   "bar": 10,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 11.591,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 19.0,
+   "bar": 10,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 11.879,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 19.5,
+   "bar": 10,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 12.168,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 20.0,
+   "bar": 11,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 12.456,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 20.5,
+   "bar": 11,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 12.745,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 21.0,
+   "bar": 11,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 13.033,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 21.5,
+   "bar": 11,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 13.322,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 22.0,
+   "bar": 12,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 13.61,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 22.5,
+   "bar": 12,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 13.898,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 23.0,
+   "bar": 12,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 14.187,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 23.5,
+   "bar": 12,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 14.475,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 24.0,
+   "bar": 13,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 14.764,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 24.5,
+   "bar": 13,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 15.052,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 25.0,
+   "bar": 13,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 15.341,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 25.5,
+   "bar": 13,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 15.629,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 26.0,
+   "bar": 14,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 15.918,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 26.5,
+   "bar": 14,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 16.206,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 27.0,
+   "bar": 14,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 16.495,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 27.5,
+   "bar": 14,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 16.783,
+   "duration": 0.288,
+   "pitch": 81,
+   "beat": 28.0,
+   "bar": 15,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 17.072,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 28.5,
+   "bar": 15,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 17.36,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 29.0,
+   "bar": 15,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 17.648,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 29.5,
+   "bar": 15,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 17.937,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 30.0,
+   "bar": 16,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 18.225,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 30.5,
+   "bar": 16,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 18.514,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 31.0,
+   "bar": 16,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 18.802,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 31.5,
+   "bar": 16,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 19.091,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 32.0,
+   "bar": 17,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 19.379,
+   "duration": 0.288,
+   "pitch": 91,
+   "beat": 32.5,
+   "bar": 17,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 19.668,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 33.0,
+   "bar": 17,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 19.956,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 33.5,
+   "bar": 17,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 20.245,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 34.0,
+   "bar": 18,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 20.533,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 34.5,
+   "bar": 18,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 20.822,
+   "duration": 0.288,
+   "pitch": 81,
+   "beat": 35.0,
+   "bar": 18,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 21.11,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 35.5,
+   "bar": 18,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 21.398,
+   "duration": 0.288,
+   "pitch": 84,
+   "beat": 36.0,
+   "bar": 19,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 21.687,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 36.5,
+   "bar": 19,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 21.975,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 37.0,
+   "bar": 19,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 22.264,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 37.5,
+   "bar": 19,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 22.552,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 38.0,
+   "bar": 20,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 22.841,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 38.5,
+   "bar": 20,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 23.129,
+   "duration": 0.288,
+   "pitch": 84,
+   "beat": 39.0,
+   "bar": 20,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 23.418,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 39.5,
+   "bar": 20,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 23.706,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 40.0,
+   "bar": 21,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 23.995,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 40.5,
+   "bar": 21,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 24.283,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 41.0,
+   "bar": 21,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 24.572,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 41.5,
+   "bar": 21,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 24.86,
+   "duration": 0.288,
+   "pitch": 81,
+   "beat": 42.0,
+   "bar": 22,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 25.148,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 42.5,
+   "bar": 22,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 25.437,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 43.0,
+   "bar": 22,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 25.725,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 43.5,
+   "bar": 22,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 26.014,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 44.0,
+   "bar": 23,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 26.302,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 44.5,
+   "bar": 23,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 26.591,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 45.0,
+   "bar": 23,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 26.879,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 45.5,
+   "bar": 23,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 27.168,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 46.0,
+   "bar": 24,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 27.456,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 46.5,
+   "bar": 24,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 27.745,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 47.0,
+   "bar": 24,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 28.033,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 47.5,
+   "bar": 24,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 28.322,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 48.0,
+   "bar": 25,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 28.61,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 48.5,
+   "bar": 25,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 28.898,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 49.0,
+   "bar": 25,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 29.187,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 49.5,
+   "bar": 25,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 29.475,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 50.0,
+   "bar": 26,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 29.764,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 50.5,
+   "bar": 26,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 30.052,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 51.0,
+   "bar": 26,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 30.341,
+   "duration": 0.288,
+   "pitch": 91,
+   "beat": 51.5,
+   "bar": 26,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 30.629,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 52.0,
+   "bar": 27,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 30.918,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 52.5,
+   "bar": 27,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 31.206,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 53.0,
+   "bar": 27,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 31.495,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 53.5,
+   "bar": 27,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 31.783,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 54.0,
+   "bar": 28,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 32.072,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 54.5,
+   "bar": 28,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 32.36,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 55.0,
+   "bar": 28,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 32.648,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 55.5,
+   "bar": 28,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 32.937,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 56.0,
+   "bar": 29,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 33.225,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 56.5,
+   "bar": 29,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 33.514,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 57.0,
+   "bar": 29,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 33.802,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 57.5,
+   "bar": 29,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 34.091,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 58.0,
+   "bar": 30,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 34.379,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 58.5,
+   "bar": 30,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 34.668,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 59.0,
+   "bar": 30,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 34.956,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 59.5,
+   "bar": 30,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 35.245,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 60.0,
+   "bar": 31,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 35.533,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 60.5,
+   "bar": 31,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 35.822,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 61.0,
+   "bar": 31,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 36.11,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 61.5,
+   "bar": 31,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 36.398,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 62.0,
+   "bar": 32,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 36.687,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 62.5,
+   "bar": 32,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 36.975,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 63.0,
+   "bar": 32,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 37.264,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 63.5,
+   "bar": 32,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 37.552,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 64.0,
+   "bar": 33,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 37.841,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 64.5,
+   "bar": 33,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 38.129,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 65.0,
+   "bar": 33,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 38.418,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 65.5,
+   "bar": 33,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 38.706,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 66.0,
+   "bar": 34,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 38.995,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 66.5,
+   "bar": 34,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 39.283,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 67.0,
+   "bar": 34,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 39.572,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 67.5,
+   "bar": 34,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 39.86,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 68.0,
+   "bar": 35,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 40.148,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 68.5,
+   "bar": 35,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 40.437,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 69.0,
+   "bar": 35,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 40.725,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 69.5,
+   "bar": 35,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 41.014,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 70.0,
+   "bar": 36,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 41.302,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 70.5,
+   "bar": 36,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 41.591,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 71.0,
+   "bar": 36,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 41.879,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 71.5,
+   "bar": 36,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 42.168,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 72.0,
+   "bar": 37,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 42.456,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 72.5,
+   "bar": 37,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 42.745,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 73.0,
+   "bar": 37,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 43.033,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 73.5,
+   "bar": 37,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 43.322,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 74.0,
+   "bar": 38,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 43.61,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 74.5,
+   "bar": 38,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 43.898,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 75.0,
+   "bar": 38,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 44.187,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 75.5,
+   "bar": 38,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 44.475,
+   "duration": 0.288,
+   "pitch": 84,
+   "beat": 76.0,
+   "bar": 39,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 44.764,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 76.5,
+   "bar": 39,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 45.052,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 77.0,
+   "bar": 39,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 45.341,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 77.5,
+   "bar": 39,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 45.629,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 78.0,
+   "bar": 40,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 45.918,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 78.5,
+   "bar": 40,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 46.206,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 79.0,
+   "bar": 40,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 46.495,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 79.5,
+   "bar": 40,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 46.783,
+   "duration": 0.288,
+   "pitch": 67,
+   "beat": 80.0,
+   "bar": 41,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 47.072,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 80.5,
+   "bar": 41,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 47.36,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 81.0,
+   "bar": 41,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 47.648,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 81.5,
+   "bar": 41,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 47.937,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 82.0,
+   "bar": 42,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 48.225,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 82.5,
+   "bar": 42,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 48.514,
+   "duration": 0.288,
+   "pitch": 81,
+   "beat": 83.0,
+   "bar": 42,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 48.802,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 83.5,
+   "bar": 42,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 49.091,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 84.0,
+   "bar": 43,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 49.379,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 84.5,
+   "bar": 43,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 49.668,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 85.0,
+   "bar": 43,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 49.956,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 85.5,
+   "bar": 43,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 50.245,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 86.0,
+   "bar": 44,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 50.533,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 86.5,
+   "bar": 44,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 50.822,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 87.0,
+   "bar": 44,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 51.11,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 87.5,
+   "bar": 44,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 51.398,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 88.0,
+   "bar": 45,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 51.687,
+   "duration": 0.288,
+   "pitch": 64,
+   "beat": 88.5,
+   "bar": 45,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 51.975,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 89.0,
+   "bar": 45,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 52.264,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 89.5,
+   "bar": 45,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 52.552,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 90.0,
+   "bar": 46,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 52.841,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 90.5,
+   "bar": 46,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 53.129,
+   "duration": 0.288,
+   "pitch": 83,
+   "beat": 91.0,
+   "bar": 46,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 53.418,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 91.5,
+   "bar": 46,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 53.706,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 92.0,
+   "bar": 47,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 53.995,
+   "duration": 0.288,
+   "pitch": 64,
+   "beat": 92.5,
+   "bar": 47,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 54.283,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 93.0,
+   "bar": 47,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 54.572,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 93.5,
+   "bar": 47,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 54.86,
+   "duration": 0.288,
+   "pitch": 79,
+   "beat": 94.0,
+   "bar": 48,
+   "beat_in_bar": 1.0,
+   "tier": "easy"
+  },
+  {
+   "time": 55.148,
+   "duration": 0.288,
+   "pitch": 76,
+   "beat": 94.5,
+   "bar": 48,
+   "beat_in_bar": 1.5,
+   "tier": "medium"
+  },
+  {
+   "time": 55.437,
+   "duration": 0.288,
+   "pitch": 74,
+   "beat": 95.0,
+   "bar": 48,
+   "beat_in_bar": 2.0,
+   "tier": "easy"
+  },
+  {
+   "time": 55.725,
+   "duration": 0.288,
+   "pitch": 72,
+   "beat": 95.5,
+   "bar": 48,
+   "beat_in_bar": 2.5,
+   "tier": "medium"
+  },
+  {
+   "time": 56.014,
+   "duration": 0.646,
+   "pitch": 48,
+   "beat": 96.0,
+   "bar": 49,
+   "beat_in_bar": 1.0,
+   "tier": "easy",
+   "final_chord": true
+  }
+ ]
+}
