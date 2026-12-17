@@ -188,6 +188,7 @@ object Game {
 
     // ---------------- cart ride ----------------
     fun startRide(route: String? = null, lantern: String? = null) {
+        Controls.start()
         ride.reset()
         if (route != null) ride.setChoice(route, lantern)
         Controls.resetLane(1)
@@ -328,6 +329,7 @@ object Game {
     fun quickPlay() = storyOnce("hallway") { playSong(quickSong()) }
 
     fun playSong(song: Song) {
+        Controls.start()
         val run = RhythmRun.start(song)
         if (run == null) { go(Screen.RHYTHM); return }
         rhythm = run

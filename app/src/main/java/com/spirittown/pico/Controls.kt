@@ -34,7 +34,9 @@ object Controls {
     /** Floorboards held this frame (lit pads in the Rhythm Ride). */
     val held = BooleanArray(4)
 
+    /** Safe to call again: retries if the controllers were not ready when the app started. */
     fun start() {
+        if (provider != null) return
         runCatching {
             val p = ControllerTrackingProvider()
             p.addControllerActionListener(object : ControllerTrackingProvider.ControllerActionListener {
