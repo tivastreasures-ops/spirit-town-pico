@@ -242,7 +242,7 @@ private class RideScene(private val ctx: Context) {
             val e = Entity.loadSuspend("asset://models/$file")
             val wrap = Entity()
             val b = runCatching { e.getVisualBounds(e, true, false) }.getOrNull()
-            if (b != null && !b.isEmpty && b.size.y > 1e-4f) {
+            if (b != null && !b.isEmpty() && b.size.y > 1e-4f) {
                 val k = height / b.size.y
                 e.components.set(TransformComponent(Vector3(-b.center.x * k, -b.min.y * k, -b.center.z * k), com.pico.spatial.core.math.EulerAngles(0f, 0f, 0f), Vector3(k)))
             }
@@ -251,7 +251,7 @@ private class RideScene(private val ctx: Context) {
         }.onFailure { Log.w("SpiritTown", "model $file did not load", it) }.getOrNull()
     }
 
-    private fun setOpacity(mats: Collection<UnlitMaterial>, a: Float) { for (m in mats) runCatching { if (abs(m.opacity - a) > 0.01f) m.opacity = a } }
+    private fun setOpacity(mats: Collection<UnlitMaterial>, a: Float) { for (m in mats) runCatching { if (abs(m.getOpacity() - a) > 0.01f) m.setOpacity(a) } }
 
     private var lastMainA = -1f
     private var lastAltA = -1f

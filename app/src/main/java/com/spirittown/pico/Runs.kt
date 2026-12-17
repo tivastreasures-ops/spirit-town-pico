@@ -158,7 +158,8 @@ class RhythmRun private constructor(val song: Song, val chart: Chart, val sessio
         if (!stung && t >= windowTime) { stung = true; Sound.play("ending") }
         for (f in fx) f.age += dt
         fx.removeAll { it.age > if (it.bonus) 1.6 else 0.9 }
-        val ended = loopLen == 0.0 && started && player != null && runCatching { !player.isPlaying && player.currentPosition >= player.duration - 200 }.getOrDefault(false)
+        val pl = player
+        val ended = loopLen == 0.0 && started && pl != null && runCatching { !pl.isPlaying && pl.currentPosition >= pl.duration - 200 }.getOrDefault(false)
         if (session.done || ended) {
             val gems = session.rewards.count { it.type == "gem" && !it.bonus }
             val r = RhythmResult(song, session.lit, session.total, session.perfect, session.best, gems, session.rewards.count { it.type == "lantern" }, session.rewards.count { it.bonus })

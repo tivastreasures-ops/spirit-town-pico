@@ -132,4 +132,4 @@ fun Entity.place(x: Float, y: Float, z: Float, sx: Float, sy: Float, sz: Float =
     }
 }
 
-fun Entity.show(on: Boolean) { if (isEnabled != on) isEnabled = on }
+fun Entity.show(on: Boolean) { if (isEnabled() != on) setEnabled(on) }
