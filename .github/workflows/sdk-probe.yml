@@ -26,10 +26,11 @@ jobs:
           cat list.txt
           while read g a v; do
             p=$(echo $g | tr . /)
+            n=$(echo $g | sed 's/com.pico.spatial.//;s/\./-/g')-$a
             for ext in aar jar; do
-              curl -fsSL $R/$p/$a/$v/$a-$v.$ext -o $a.$ext && break
+              curl -fsSL $R/$p/$a/$v/$a-$v.$ext -o $n.$ext && break
             done
-            curl -fsSL $R/$p/$a/$v/$a-$v.pom -o $a.pom || true
+            curl -fsSL $R/$p/$a/$v/$a-$v.pom -o $n.pom || true
           done < list.txt
           ls -la
       - name: List classes
@@ -42,7 +43,7 @@ jobs:
             jar tf $d/classes.jar | grep '\.class$' | grep -v '\$' > ../out/classes-$n.txt
             echo "== $n $(wc -l < ../out/classes-$n.txt)"
           done
-          for f in *.jar; do jar tf $f | grep '\.class$' | grep -v '\$' > ../out/classes-jar-${f%.jar}.txt; done
+          for f in $(ls *.jar 2>/dev/null); do jar tf $f | grep '\.class$' | grep -v '\$' > ../out/classes-jar-${f%.jar}.txt; done
           mkdir -p ../out/javap
           for d in x/*; do
             n=$(basename $d); [ -f $d/classes.jar ] || continue
@@ -50,6 +51,7 @@ jobs:
             javap -cp $d/classes.jar $(cat cls.txt) > ../out/javap/$n.txt 2>&1 || true
           done
           wc -l ../out/javap/*
+          cat ../out/javap/*.txt | grep -i 'controller\|gamepad\|joystick\|thumbstick\|keyevent\|button' | head -300 || true
           grep -il 'controller\|gamepad\|joystick\|thumbstick\|trigger' ../out/javap/* || true
       - uses: actions/upload-artifact@v4
         with: { name: sdk-probe, path: out }
