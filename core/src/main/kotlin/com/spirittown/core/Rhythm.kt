@@ -14,7 +14,7 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 
-/** One song's beat map (assets/music/.../*_beatmap.json, collected in spirittown/beatmaps.json). */
+/** One song's beat map (each song folder in assets/music has a beat map; they are collected in spirittown/beatmaps.json). */
 class Beatmap(val key: String, val audio: String, val bpm: Double, val duration: Double, val notes: List<Pair<Double, Int>>, val downbeats: List<Double>)
 
 object Beatmaps {
