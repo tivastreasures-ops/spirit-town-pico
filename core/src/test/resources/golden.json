@@ -1,0 +1,610 @@
+{
+ "rng1": [
+  0.6270739405881613,
+  0.002735721180215478,
+  0.5274470399599522,
+  0.9810509674716741,
+  0.9683778982143849
+ ],
+ "rng12345": [
+  0.9797282677609473,
+  0.3067522644996643,
+  0.484205421525985
+ ],
+ "ride": {
+  "counts": {
+   "lantern": 7,
+   "key": 3,
+   "gem": {
+    "blue": 0,
+    "gold": 0,
+    "pink": 1,
+    "purple": 0,
+    "star": 4
+   }
+  },
+  "collected": 15,
+  "tunnels": 3,
+  "distance": 744.4327053659124,
+  "route": "open",
+  "pickups": 2,
+  "events": [
+   "398:route:alt",
+   "442:spawn:routeKey",
+   "1316:route:open",
+   "1924:route:alt",
+   "2023:spawn:routeKey",
+   "2814:route:open",
+   "4206:route:alt",
+   "4252:spawn:routeKey",
+   "5136:route:open"
+  ]
+ },
+ "rideBoost": {
+  "counts": {
+   "lantern": 5,
+   "key": 6,
+   "gem": {
+    "blue": 0,
+    "gold": 1,
+    "pink": 1,
+    "purple": 0,
+    "star": 3
+   }
+  },
+  "collected": 16,
+  "tunnels": 3,
+  "distance": 744.4327053659124,
+  "route": "open",
+  "pickups": 2,
+  "events": [
+   "180:spawn:boostKey",
+   "398:route:alt",
+   "442:spawn:routeKey",
+   "539:spawn:boostKey",
+   "899:spawn:boostKey",
+   "1259:spawn:boostKey",
+   "1316:route:open",
+   "1620:spawn:boostKey",
+   "1924:route:alt",
+   "1980:spawn:boostKey",
+   "2023:spawn:routeKey",
+   "2814:route:open",
+   "4206:route:alt",
+   "4252:spawn:routeKey",
+   "5136:route:open"
+  ]
+ },
+ "rideChoice": {
+  "counts": {
+   "lantern": 7,
+   "key": 3,
+   "gem": {
+    "blue": 0,
+    "gold": 0,
+    "pink": 1,
+    "purple": 1,
+    "star": 2
+   }
+  },
+  "collected": 14,
+  "tunnels": 3,
+  "distance": 744.4327053659124,
+  "route": "open",
+  "pickups": 2,
+  "events": [
+   "398:route:alt",
+   "442:spawn:routeKey",
+   "1316:route:open",
+   "1924:route:alt",
+   "2023:spawn:routeKey",
+   "2814:route:open",
+   "4206:route:alt",
+   "4252:spawn:routeKey",
+   "5136:route:open"
+  ]
+ },
+ "scenery": {
+  "main": 57,
+  "alt": 40,
+  "first": [
+   {
+    "key": "lamp",
+    "z0": 0,
+    "h": 1.15,
+    "lane": -0.6,
+    "flip": false
+   },
+   {
+    "key": "lamp",
+    "z0": 0,
+    "h": 1.15,
+    "lane": 2.6,
+    "flip": true
+   },
+   {
+    "key": "lamp",
+    "z0": 15,
+    "h": 1.15,
+    "lane": -0.6,
+    "flip": false
+   },
+   {
+    "key": "lamp",
+    "z0": 15,
+    "h": 1.15,
+    "lane": 2.6,
+    "flip": true
+   },
+   {
+    "key": "lamp",
+    "z0": 30,
+    "h": 1.15,
+    "lane": -0.6,
+    "flip": false
+   }
+  ],
+  "altFirst": [
+   {
+    "key": "waterfall",
+    "lane": -0.9,
+    "z0": 0,
+    "h": 1.8,
+    "flip": false
+   },
+   {
+    "key": "splash",
+    "lane": -0.6,
+    "z0": 1,
+    "h": 0.55,
+    "flip": false
+   },
+   {
+    "key": "cliffWide",
+    "lane": 2.9,
+    "z0": 8,
+    "h": 1.7,
+    "flip": true
+   }
+  ]
+ },
+ "hashMain": 1689239984,
+ "quick": {
+  "n": 25,
+  "source": "notes",
+  "first": [
+   [
+    0.629,
+    3
+   ],
+   [
+    2.937,
+    3
+   ],
+   [
+    5.245,
+    1
+   ],
+   [
+    7.552,
+    3
+   ],
+   [
+    9.86,
+    2
+   ],
+   [
+    12.168,
+    2
+   ],
+   [
+    14.475,
+    1
+   ],
+   [
+    16.783,
+    2
+   ],
+   [
+    19.091,
+    1
+   ],
+   [
+    21.398,
+    2
+   ],
+   [
+    23.706,
+    1
+   ],
+   [
+    26.014,
+    2
+   ],
+   [
+    28.322,
+    0
+   ],
+   [
+    30.629,
+    2
+   ],
+   [
+    32.937,
+    3
+   ],
+   [
+    35.245,
+    2
+   ],
+   [
+    37.552,
+    3
+   ],
+   [
+    39.86,
+    2
+   ],
+   [
+    42.168,
+    0
+   ],
+   [
+    44.475,
+    2
+   ],
+   [
+    46.783,
+    3
+   ],
+   [
+    49.091,
+    0
+   ],
+   [
+    51.398,
+    2
+   ],
+   [
+    53.706,
+    0
+   ]
+  ]
+ },
+ "tut": {
+  "n": 64,
+  "duration": 106.928,
+  "repeats": 2,
+  "first": [
+   [
+    2.937,
+    0
+   ],
+   [
+    4.091,
+    0
+   ],
+   [
+    5.245,
+    0
+   ],
+   [
+    6.398,
+    0
+   ],
+   [
+    8.706,
+    1
+   ],
+   [
+    9.86,
+    1
+   ],
+   [
+    11.014,
+    1
+   ],
+   [
+    12.168,
+    1
+   ],
+   [
+    14.475,
+    2
+   ],
+   [
+    15.629,
+    2
+   ],
+   [
+    16.783,
+    2
+   ],
+   [
+    17.937,
+    2
+   ],
+   [
+    20.245,
+    3
+   ],
+   [
+    21.398,
+    3
+   ],
+   [
+    22.552,
+    3
+   ],
+   [
+    23.706,
+    3
+   ],
+   [
+    26.014,
+    0
+   ],
+   [
+    27.168,
+    3
+   ],
+   [
+    28.322,
+    0
+   ],
+   [
+    29.475,
+    3
+   ],
+   [
+    30.629,
+    0
+   ],
+   [
+    31.783,
+    3
+   ],
+   [
+    32.937,
+    0
+   ],
+   [
+    34.091,
+    3
+   ],
+   [
+    36.398,
+    1
+   ],
+   [
+    37.552,
+    2
+   ],
+   [
+    38.706,
+    1
+   ],
+   [
+    39.86,
+    2
+   ],
+   [
+    41.014,
+    1
+   ],
+   [
+    42.168,
+    2
+   ]
+  ],
+  "last": [
+   [
+    99.313,
+    2
+   ],
+   [
+    100.467,
+    3
+   ],
+   [
+    101.62100000000001,
+    2
+   ],
+   [
+    102.775,
+    0
+   ],
+   [
+    103.928,
+    2
+   ]
+  ]
+ },
+ "rock": {
+  "key": "maple_leaf_rag/rock",
+  "hash": 2584324546,
+  "n": 25,
+  "source": "notes",
+  "first": [
+   [
+    -0.005,
+    3
+   ],
+   [
+    1.655,
+    0
+   ],
+   [
+    3.338,
+    1
+   ],
+   [
+    5.835,
+    3
+   ],
+   [
+    6.671,
+    0
+   ],
+   [
+    7.506,
+    2
+   ],
+   [
+    8.331,
+    0
+   ],
+   [
+    10.003,
+    3
+   ],
+   [
+    13.335,
+    2
+   ],
+   [
+    15.006,
+    1
+   ],
+   [
+    15.842,
+    1
+   ],
+   [
+    16.667,
+    3
+   ]
+  ]
+ },
+ "hard": {
+  "n": 789,
+  "first": [
+   [
+    0,
+    2
+   ],
+   [
+    0.208,
+    2
+   ],
+   [
+    0.417,
+    1
+   ],
+   [
+    0.625,
+    0
+   ],
+   [
+    1.042,
+    2
+   ],
+   [
+    1.25,
+    3
+   ],
+   [
+    1.667,
+    2
+   ],
+   [
+    1.875,
+    1
+   ],
+   [
+    2.083,
+    0
+   ],
+   [
+    2.292,
+    1
+   ],
+   [
+    2.708,
+    2
+   ],
+   [
+    2.917,
+    1
+   ]
+  ]
+ },
+ "session": {
+  "res": [
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect",
+   "perfect"
+  ],
+  "rewards": [
+   {
+    "type": "gem",
+    "id": "purple"
+   },
+   {
+    "type": "lantern",
+    "id": "starPurple"
+   },
+   {
+    "type": "gem",
+    "id": "blue"
+   },
+   {
+    "type": "lantern",
+    "id": "starPurple"
+   },
+   {
+    "type": "gem",
+    "id": "pink"
+   },
+   {
+    "type": "gem",
+    "id": "star",
+    "bonus": true
+   },
+   {
+    "type": "lantern",
+    "id": "starPink"
+   },
+   {
+    "type": "gem",
+    "id": "blue"
+   },
+   {
+    "type": "lantern",
+    "id": "starPink"
+   },
+   {
+    "type": "gem",
+    "id": "blue"
+   },
+   {
+    "type": "lantern",
+    "id": "starPink"
+   },
+   {
+    "type": "gem",
+    "id": "star",
+    "bonus": true
+   },
+   {
+    "type": "gem",
+    "id": "blue"
+   },
+   {
+    "type": "lantern",
+    "id": "starPink"
+   }
+  ],
+  "streak": 12,
+  "lit": 12
+ }
+}

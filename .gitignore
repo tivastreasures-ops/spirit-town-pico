@@ -24,3 +24,14 @@ tests/commit-result.txt
 
 # APK build output (the APK is attached to a GitHub release, not committed)
 build/
+
+# Native PICO app build output
+.gradle/
+build/
+core/.gradle/
+core/build/
+app/build/
+local.properties
+.idea/
+*.iml
+out/
