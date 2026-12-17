@@ -53,5 +53,13 @@ jobs:
           wc -l ../out/javap/*
           cat ../out/javap/*.txt | grep -i 'controller\|gamepad\|joystick\|thumbstick\|keyevent\|button' | head -300 || true
           grep -il 'controller\|gamepad\|joystick\|thumbstick\|trigger' ../out/javap/* || true
+      - name: Print API
+        run: |
+          cd out
+          for f in core-core sense-sense tracking-tracking ui-foundation ui-platform foundation-foundation; do
+            echo "#### $f"
+            grep -v ' static .* [a-z]\{1,2\}(\|\$spatialsdk\|getAdapter\|\$\$' javap/$f.txt
+          done
+          echo "#### ui-design classes"; cat classes-ui-design.txt
       - uses: actions/upload-artifact@v4
         with: { name: sdk-probe, path: out }
