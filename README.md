@@ -45,7 +45,7 @@ Progress is saved on the device. **Settings > Clear saved items** starts over.
 | `core/` | The game rules in plain Kotlin, ported line by line from the web game (ride, scenery, Rhythm Ride, station unlock, saving). The tests replay inputs recorded from the original JavaScript (`tools/make-golden.js`) and check the Kotlin plays identically. |
 | `app/` | The PICO app: the 3D Cart Ride Stage, the game window, controllers, sound |
 | `assets/` | Her art, music, voices and sound effects, packed into the APK as they are. `assets/models/` takes 3D models that replace the flat pictures. |
-| `source-web/` | The web version (Kiroween build plus the Dec 11 Android wrapper). The Dec 11 wrapper build is also tagged `web-wrapper-dec11`. |
+| `source-web/` | The web version (Kiroween build plus the Dec 11 Android wrapper). The Dec 11 wrapper build, exactly as it was, is commit `5838b32` in this repo's history. |
 
 ## Built with
 
