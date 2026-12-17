@@ -257,7 +257,7 @@ private class RideScene(private val ctx: Context) {
 
     private var lastMainA = -1f
     private var lastAltA = -1f
-    private var lastCave = -1f
+    private var lastCave = 1f   // so the first frame hides the cave
 
     /** Moves everything to where the ride is now. */
     fun render(ride: Ride, t: Double) {
