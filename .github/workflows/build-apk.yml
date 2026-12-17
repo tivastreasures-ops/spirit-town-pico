@@ -1,0 +1,46 @@
+# Builds the Spirit Town PICO app (APK) on GitHub's computers, so no strong computer is needed.
+# Runs on every push and from the Actions tab (Run workflow). The APK is attached to each run as "spirit-town-pico-apk".
+name: Build PICO APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test the game rules (they must play exactly like the web game)
+        # Maven Central sometimes answers "too many requests"; wait and try again.
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3 4; do ./gradlew -p core test --no-daemon && exit 0; echo "Retrying in $((i*30)) s"; sleep $((i*30)); done; exit 1
+
+      - name: Build the APK
+        run: |
+          for i in 1 2 3 4; do ./gradlew :app:assembleRelease --no-daemon --stacktrace && exit 0; echo "Retrying in $((i*30)) s"; sleep $((i*30)); done; exit 1
+
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/SpiritTown-PICO.apk
+          ls -la out
+          echo "Pictures packed: $(unzip -l out/SpiritTown-PICO.apk | grep -c 'assets/.*\.\(png\|jpg\)')"
+          echo "Sounds and songs packed: $(unzip -l out/SpiritTown-PICO.apk | grep -c 'assets/.*\.mp3')"
+          echo "3D models packed: $(unzip -l out/SpiritTown-PICO.apk | grep -c 'assets/models/.*\.glb')"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spirit-town-pico-apk
+          path: out/SpiritTown-PICO.apk
+          if-no-files-found: error
