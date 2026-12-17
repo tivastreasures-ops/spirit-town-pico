@@ -114,6 +114,8 @@ private class RideScene(private val ctx: Context) {
     private var ghost: Entity? = null
     private var ghostExcited: Entity? = null
     private var ghostModel: Entity? = null
+    private var ghostW = 1f
+    private var ghostExW = 1f
     private var speech: Entity? = null
     private var speechText = ""
     private var speechW = 1f; private var speechH = 0.3f
@@ -214,8 +216,8 @@ private class RideScene(private val ctx: Context) {
         // ---- Ghost Girl, the conductor, floats beside the track and cheers ----
         ghostModel = model("ghost-girl.glb", 1.2f)?.let { add(it) }
         if (ghostModel == null) {
-            Gfx.pic(ctx, "temp/spirit-town-sprites/ghost-girl-conductor/conductor-welcome.png", 1024)?.let { ghost = add(Gfx.card(it)).also { e -> e.place(-2.6f, World.TRACK_Y + 0.6f, World.CART_Z - 2.4f, 1.3f * it.aspect, 1.3f) } }
-            Gfx.pic(ctx, "temp/spirit-town-sprites/ghost-girl-conductor/conductor-excited.png", 1024)?.let { ghostExcited = add(Gfx.card(it)).also { e -> e.place(-2.6f, World.TRACK_Y + 0.6f, World.CART_Z - 2.4f, 1.3f * it.aspect, 1.3f); e.show(false) } }
+            Gfx.pic(ctx, "temp/spirit-town-sprites/ghost-girl-conductor/conductor-welcome.png", 1024)?.let { ghostW = 1.3f * it.aspect; ghost = add(Gfx.card(it)).also { e -> e.place(-2.6f, World.TRACK_Y + 0.6f, World.CART_Z - 2.4f, 1.3f * it.aspect, 1.3f) } }
+            Gfx.pic(ctx, "temp/spirit-town-sprites/ghost-girl-conductor/conductor-excited.png", 1024)?.let { ghostExW = 1.3f * it.aspect; ghostExcited = add(Gfx.card(it)).also { e -> e.place(-2.6f, World.TRACK_Y + 0.6f, World.CART_Z - 2.4f, 1.3f * it.aspect, 1.3f); e.show(false) } }
         }
         // ---- the counts board, floating above the track ----
         runCatching {
@@ -341,8 +343,8 @@ private class RideScene(private val ctx: Context) {
         val ch = Game.cheer
         val excited = ch != null && ch.excited && System.currentTimeMillis() < ch.until
         val gy = World.TRACK_Y + 0.6f + (sin(t * 1.7) * 0.08).toFloat()
-        ghost?.let { it.show(!excited); it.place(-2.6f, gy, World.CART_Z - 2.4f, it.scaleX(), 1.3f) }
-        ghostExcited?.let { it.show(excited); it.place(-2.6f, gy, World.CART_Z - 2.4f, it.scaleX(), 1.3f) }
+        ghost?.let { it.show(!excited); if (!excited) it.place(-2.6f, gy, World.CART_Z - 2.4f, ghostW, 1.3f) }
+        ghostExcited?.let { it.show(excited); if (excited) it.place(-2.6f, gy, World.CART_Z - 2.4f, ghostExW, 1.3f) }
         ghostModel?.place(-2.6f, gy, World.CART_Z - 2.4f, 1f, 1f, 1f, yaw = 30f)
         val line = if (ch != null && System.currentTimeMillis() < ch.until) ch.text else ""
         if (line != speechText) {
@@ -367,8 +369,6 @@ private class RideScene(private val ctx: Context) {
         }
         hud?.place(-1.9f, World.TRACK_Y + 2.35f, -5.2f, 0.62f * hudAspect, 0.62f, yaw = 18f)
     }
-
-    private fun Entity.scaleX(): Float = components[TransformComponent::class.java]?.scaleVector?.x ?: 1f
 
     private fun placeScenery(cards: List<SceneryCard>, d: Double, visible: Boolean) {
         for (c in cards) {

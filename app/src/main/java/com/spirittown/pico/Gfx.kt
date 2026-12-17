@@ -123,6 +123,7 @@ object Gfx {
 }
 
 fun Entity.place(x: Float, y: Float, z: Float, sx: Float, sy: Float, sz: Float = 1f, yaw: Float = 0f, pitch: Float = 0f) {
+    hiddenScale.remove(this)
     val t = components[TransformComponent::class.java]
     if (t == null) components.set(TransformComponent(Vector3(x, y, z), EulerAngles(pitch, yaw, 0f), Vector3(sx, sy, sz)))
     else {
@@ -132,4 +133,11 @@ fun Entity.place(x: Float, y: Float, z: Float, sx: Float, sy: Float, sz: Float =
     }
 }
 
-fun Entity.show(on: Boolean) { if (isEnabled() != on) setEnabled(on) }
+private val hiddenScale = java.util.WeakHashMap<Entity, Vector3>()
+
+/** Hides or shows an entity by shrinking it to nothing (its scale comes back when shown, or with the next place()). */
+fun Entity.show(on: Boolean) {
+    val t = components[TransformComponent::class.java] ?: run { if (!on) components.set(TransformComponent(Vector3(0f, 0f, 0f), EulerAngles(0f, 0f, 0f), Vector3(0f))); return }
+    if (!on) { if (!hiddenScale.containsKey(this)) { hiddenScale[this] = t.scaleVector; t.setScaleVector(Vector3(0f)) } }
+    else hiddenScale.remove(this)?.let { t.setScaleVector(it) }
+}
